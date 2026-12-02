@@ -187,15 +187,22 @@ export class ProductForm {
       logo: raw.logo.trim(),
     };
     this.saveError.set('');
+    const editing = !!this.id();
     this.saving.set(true);
     this.api
-      .save(product, !!this.id())
+      .save(product, editing)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
       )
       .subscribe({
-        next: () => void this.router.navigateByUrl('/'),
+        next: () => {
+          if (editing) {
+            void this.router.navigateByUrl('/');
+          } else {
+            void this.router.navigateByUrl('/', { info: 'product-created' });
+          }
+        },
         error: (error) => {
           if (error instanceof ProductValidationError) {
             for (const { key } of this.fields) {

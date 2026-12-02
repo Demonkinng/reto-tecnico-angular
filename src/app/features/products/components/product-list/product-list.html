@@ -1,132 +1,115 @@
 <section aria-labelledby="catalog-title">
   <h1 id="catalog-title">Productos financieros</h1>
   <div class="toolbar">
-    <label class="search"
-      >Buscar producto
-      <input
-        #query
-        type="search"
-        placeholder="Nombre, descripción o ID"
-        (input)="filter(query.value)"
-      />
+    <label class="search">Buscar producto
+      <input #query type="search" placeholder="Nombre, descripción o ID" (input)="filter(query.value)" />
     </label>
     <a class="button primary" routerLink="/productos/nuevo">Agregar</a>
   </div>
-  <p role="status" class="notice">{{ notice() }}</p>
+  <div class="toast" role="status">
+    @if (notice()) {
+      <p><span aria-hidden="true">✓</span> {{ notice() }}</p>
+    }
+  </div>
   <div class="panel">
     @if (loading()) {
-      <p role="status">Cargando productos…</p>
+    <p role="status">Cargando productos…</p>
     } @else if (loadError()) {
-      <p role="alert" class="error">No se pudo cargar el catálogo.</p>
-      <button type="button" class="button secondary" (click)="load()">Reintentar</button>
+    <p role="alert" class="error">No se pudo cargar el catálogo.</p>
+    <button type="button" class="button secondary" (click)="load()">Reintentar</button>
     } @else {
-      <div
-        class="table-scroll"
-        tabindex="0"
-        role="region"
-        aria-label="Tabla de productos financieros"
-      >
-        <table class="products-table" aria-labelledby="catalog-title">
-          <thead>
-            <tr>
-              <th scope="col">Logo</th>
-              <th scope="col">Nombre del producto</th>
-              <th scope="col">Descripción</th>
-              <th scope="col">Fecha de liberación</th>
-              <th scope="col">Fecha de revisión</th>
-              <th scope="col">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (product of visible(); track product.id) {
-              <tr>
-                <td>
-                  <span class="logo"
-                    >{{ product.name.slice(0, 2).toUpperCase() }}
-                    @if (product.logo) {
-                      <img
-                        #logoImage
-                        [src]="product.logo"
-                        alt=""
-                        (error)="logoImage.hidden = true"
-                      />
-                    }
-                  </span>
-                </td>
-                <th scope="row">{{ product.name }}</th>
-                <td>{{ product.description }}</td>
-                <td>{{ date(product.date_release) }}</td>
-                <td>{{ date(product.date_revision) }}</td>
-                <td>
-                  <details #menu name="product-actions">
-                    <summary
-                      class="menu-trigger"
-                      [attr.aria-label]="'Acciones para ' + product.name"
-                    >
-                      ⋮
-                    </summary>
-                    <div class="menu">
-                      <a [routerLink]="['/productos', product.id, 'editar']">Editar</a>
-                      <button type="button" (click)="menu.open = false; confirm(product, dialog)">
-                        Eliminar
-                      </button>
-                    </div>
-                  </details>
-                </td>
-              </tr>
-            } @empty {
-              <tr>
-                <td colspan="6" class="empty">No hay productos para mostrar.</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-      <div class="table-footer">
-        <span aria-live="polite">{{ visible().length }} de {{ filtered().length }} resultados</span>
-        @if (pageCount() > 1) {
-          <div class="pagination">
-            <button
-              type="button"
-              class="button secondary"
-              [disabled]="page() === 1"
-              (click)="page.update((value) => value - 1)"
-            >
-              Anterior
-            </button>
-            <span>{{ page() }} / {{ pageCount() }}</span>
-            <button
-              type="button"
-              class="button secondary"
-              [disabled]="page() === pageCount()"
-              (click)="page.update((value) => value + 1)"
-            >
-              Siguiente
-            </button>
-          </div>
-        }
-        <label
-          >Por página
-          <select #size (change)="resize(size.value)">
-            <option>5</option>
-            <option>10</option>
-            <option>20</option>
-          </select>
-        </label>
-      </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de productos financieros">
+      <table class="products-table" aria-labelledby="catalog-title">
+        <thead>
+          <tr>
+            <th scope="col">Logo</th>
+            <th scope="col">Nombre del producto</th>
+            <th scope="col">Descripción</th>
+            <th scope="col" [attr.aria-sort]="sort()?.column === 'date_release' ? sort()?.direction : null">
+              <button type="button" class="date-sort" (click)="sortBy('date_release')">
+                Fecha de liberación
+                <span aria-hidden="true">{{ sort()?.column === 'date_release' ? (sort()?.direction === 'ascending' ? '↑'
+                  : '↓') : '↕' }}</span>
+              </button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sort()?.column === 'date_revision' ? sort()?.direction : null">
+              <button type="button" class="date-sort" (click)="sortBy('date_revision')">
+                Fecha de revisión
+                <span aria-hidden="true">{{ sort()?.column === 'date_revision' ? (sort()?.direction === 'ascending' ?
+                  '↑' : '↓') : '↕' }}</span>
+              </button>
+            </th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of visible(); track product.id) {
+          <tr>
+            <td>
+              <span class="logo">{{ product.name.slice(0, 2).toUpperCase() }}
+                @if (product.logo) {
+                <img #logoImage [src]="product.logo" alt="" (error)="logoImage.hidden = true" />
+                }
+              </span>
+            </td>
+            <th scope="row">{{ product.name }}</th>
+            <td>{{ product.description }}</td>
+            <td>{{ date(product.date_release) }}</td>
+            <td>{{ date(product.date_revision) }}</td>
+            <td>
+              <details #menu name="product-actions">
+                <summary class="menu-trigger" [attr.aria-label]="'Acciones para ' + product.name">
+                  ⋮
+                </summary>
+                <div class="menu">
+                  <a [routerLink]="['/productos', product.id, 'editar']">Editar</a>
+                  <button type="button" (click)="menu.open = false; confirm(product, dialog)">
+                    Eliminar
+                  </button>
+                </div>
+              </details>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="6" class="empty">No hay productos para mostrar.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <span class="result-count" aria-live="polite"><strong>{{ visible().length }} de {{ filtered().length }}</strong>
+        resultados</span>
+      @if (pageCount() > 1) {
+      <nav class="pagination" aria-label="Paginación de productos">
+        <button type="button" class="button secondary" [disabled]="page() === 1"
+          (click)="page.update((value) => value - 1)">
+          <span class="page-arrow previous" aria-hidden="true"></span> Anterior
+        </button>
+        <span class="page-status" aria-live="polite">Página {{ page() }} de {{ pageCount() }}</span>
+        <button type="button" class="button secondary" [disabled]="page() === pageCount()"
+          (click)="page.update((value) => value + 1)">
+          Siguiente <span class="page-arrow next" aria-hidden="true"></span>
+        </button>
+      </nav>
+      }
+      <label class="page-size">Filas por página
+        <select #size (change)="resize(size.value)">
+          <option>5</option>
+          <option>10</option>
+          <option>20</option>
+        </select>
+      </label>
+    </div>
     }
   </div>
 </section>
-<dialog
-  #dialog
-  class="delete-dialog"
-  aria-labelledby="delete-title"
-  (cancel)="cancel($event)"
-  (close)="selected.set(null)"
->
+<dialog #dialog class="delete-dialog" aria-labelledby="delete-title" (cancel)="cancel($event)"
+  (close)="selected.set(null)">
   <h2 id="delete-title">¿Eliminar el producto {{ selected()?.name }}?</h2>
   @if (deleteError()) {
-    <p role="alert" class="error">{{ deleteError() }}</p>
+  <p role="alert" class="error">{{ deleteError() }}</p>
   }
   <div class="dialog-actions">
     <button type="button" class="button secondary" [disabled]="deleting()" (click)="dialog.close()">

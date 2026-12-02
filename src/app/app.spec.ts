@@ -6,5 +6,7 @@ it('muestra el encabezado del catálogo', async () => {
   await TestBed.configureTestingModule({ imports: [App], providers: [provideRouter([])] }).compileComponents();
   const fixture = TestBed.createComponent(App);
   fixture.detectChanges();
-  expect(fixture.nativeElement.querySelector('header')?.textContent).toContain('Pichincha');
+  const logo = fixture.nativeElement.querySelector('header a img');
+  expect(logo?.getAttribute('src')).toBe('logo_banco_pichincha.svg');
+  expect(logo?.getAttribute('alt')).toBe('Banco Pichincha');
 });

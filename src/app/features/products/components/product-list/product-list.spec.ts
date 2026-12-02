@@ -1,6 +1,7 @@
 import { jest } from '@jest/globals';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { of, Subject, throwError } from 'rxjs';
 import { ProductList } from './product-list';
 import { ProductsApi } from '../../services/products-api';
@@ -18,7 +19,7 @@ describe('ProductList', () => {
     api = { list: jest.fn().mockReturnValue(of(products)), remove: jest.fn() };
     await TestBed.configureTestingModule({
       imports: [ProductList],
-      providers: [provideRouter([]), { provide: ProductsApi, useValue: api }],
+      providers: [provideRouter([{ path: '', component: ProductList }]), { provide: ProductsApi, useValue: api }],
     }).compileComponents();
   });
 
@@ -27,6 +28,15 @@ describe('ProductList', () => {
     fixture.detectChanges();
     return fixture;
   }
+
+  it('confirma el alta al volver al listado', async () => {
+    const harness = await RouterTestingHarness.create();
+    await TestBed.inject(Router).navigateByUrl('/', { info: 'product-created' });
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('.toast')?.textContent).toContain(
+      'Producto agregado correctamente.',
+    );
+  });
 
   it('busca, pagina y actualiza el contador', () => {
     const fixture = render();
@@ -48,6 +58,35 @@ describe('ProductList', () => {
     fixture.componentInstance.filter('sin coincidencia');
     fixture.detectChanges();
     expect(root.textContent).toContain('No hay productos');
+  });
+
+  it.each([
+    ['Fecha de liberación', 'Producto 11', 'Producto 0'],
+    ['Fecha de revisión', 'Producto 0', 'Producto 11'],
+  ])('ordena por %s antes de paginar', (label, firstAscending, firstDescending) => {
+    api.list.mockReturnValueOnce(of(products.map((product, index) => ({
+      ...product,
+      date_release: '2090-' + String(12 - index).padStart(2, '0') + '-01',
+      date_revision: '2091-' + String(index + 1).padStart(2, '0') + '-01',
+    }))));
+    const fixture = render();
+    const root: HTMLElement = fixture.nativeElement;
+    const heading = Array.from(root.querySelectorAll('thead th'))
+      .find((cell) => cell.textContent?.includes(label))!;
+    const button = heading.querySelector('button')!;
+
+    fixture.componentInstance.page.set(2);
+    fixture.detectChanges();
+    button.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.page()).toBe(1);
+    expect(heading.getAttribute('aria-sort')).toBe('ascending');
+    expect(root.querySelector('tbody th')?.textContent).toBe(firstAscending);
+
+    button.click();
+    fixture.detectChanges();
+    expect(heading.getAttribute('aria-sort')).toBe('descending');
+    expect(root.querySelector('tbody th')?.textContent).toBe(firstDescending);
   });
 
   it('muestra el error de carga y vuelve a consultar', () => {
@@ -110,5 +149,9 @@ describe('ProductList', () => {
     expect(api.remove).toHaveBeenCalledWith('0');
     expect(dialog.close).toHaveBeenCalledTimes(1);
     expect(component.products()).toHaveLength(11);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.toast').textContent).toContain(
+      'Producto eliminado correctamente.',
+    );
   });
 });

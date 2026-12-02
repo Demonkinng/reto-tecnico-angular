@@ -74,7 +74,7 @@ describe('ProductForm', () => {
       expect(component.form.controls.date_revision.value).toBe('2091-01-01');
       component.submit();
       expect(api.save).toHaveBeenCalledWith(sample, false);
-      expect(navigate).toHaveBeenCalledWith('/');
+      expect(navigate).toHaveBeenCalledWith('/', { info: 'product-created' });
     } finally {
       jest.useRealTimers();
     }

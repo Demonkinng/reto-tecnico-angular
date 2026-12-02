@@ -4,24 +4,24 @@
     "name": "Cuenta de ahorros",
     "description": "Cuenta para administrar tus ahorros y gastos diarios.",
     "logo": "https://www.pichincha.pe/sites/default/files/2025-02/CuentaAhorroEfectivoPantalla.png",
-    "date_release": "2035-01-01",
-    "date_revision": "2036-01-01"
+    "date_release": "2034-01-01",
+    "date_revision": "2035-01-01"
   },
   {
     "id": "corriente",
     "name": "Cuenta corriente",
     "description": "Cuenta para gestionar pagos y transferencias frecuentes.",
     "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpIBV6cc2c_augSXPUIoqA7oJSuZWdLQ7Fb5ZqoWB2Hg&s=10",
-    "date_release": "2035-01-01",
-    "date_revision": "2036-01-01"
+    "date_release": "2035-10-01",
+    "date_revision": "2036-10-01"
   },
   {
     "id": "credito",
     "name": "Tarjeta de crédito",
     "description": "Tarjeta para compras nacionales e internacionales.",
     "logo": "https://www.visa.com.ec/dam/VCOM/regional/lac/SPA/Default/Pay%20With%20Visa/Tarjetas/visa-signature-400x225.jpg",
-    "date_release": "2035-01-01",
-    "date_revision": "2036-01-01"
+    "date_release": "2036-01-01",
+    "date_revision": "2037-01-01"
   },
   {
     "id": "debito",
@@ -31,7 +31,7 @@
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   },
-  {
+  { 
     "id": "vivienda",
     "name": "Crédito hipotecario",
     "description": "Financiamiento para comprar o remodelar tu vivienda.",
