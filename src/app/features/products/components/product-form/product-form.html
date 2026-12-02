@@ -1,5 +1,8 @@
 <section class="form-shell" aria-labelledby="form-title">
-  <a routerLink="/" class="back">← Volver a productos</a>
+  <a routerLink="/" class="button secondary back">
+    <span class="back-arrow" aria-hidden="true">←</span>
+    Volver a productos
+  </a>
   <div class="form-panel">
     <h1 id="form-title" class="form-title">
       {{ id() ? 'Editar producto' : 'Formulario de registro' }}

@@ -14,9 +14,18 @@
 }
 
 .back {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
   margin-bottom: 1rem;
-  color: inherit;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+.back-arrow {
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
 .form-title {
