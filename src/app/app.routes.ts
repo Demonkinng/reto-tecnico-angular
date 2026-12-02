@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { ProductForm } from './components/product-form/product-form';
-import { ProductList } from './components/product-list/product-list';
+import { ProductForm } from './features/products/components/product-form/product-form';
+import { ProductList } from './features/products/components/product-list/product-list';
 
 export const routes: Routes = [
   { path: '', component: ProductList, title: 'Productos financieros' },

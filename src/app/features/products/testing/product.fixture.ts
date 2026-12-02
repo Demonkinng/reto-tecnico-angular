@@ -1,4 +1,4 @@
-import { Product } from './product';
+import { Product } from '../models/product';
 
 export const sample: Product = {
   id: 'ahorro', name: 'Cuenta de ahorro', description: 'Cuenta para ahorrar cada mes',

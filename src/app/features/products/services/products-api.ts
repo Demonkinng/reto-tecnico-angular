@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { map } from 'rxjs';
-import { Product } from './product';
+import { Product } from '../models/product';
 
 export const PRODUCTS_URL = new InjectionToken<string>('Products URL', {
   factory: () => '/bp/products',

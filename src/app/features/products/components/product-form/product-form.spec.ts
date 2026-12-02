@@ -4,8 +4,8 @@ import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angul
 import { jest } from '@jest/globals';
 import { of, Subject, throwError } from 'rxjs';
 import { ProductForm } from './product-form';
-import { sample } from '../../product.fixture';
-import { ProductsApi, ProductValidationError } from '../../products-api';
+import { sample } from '../../testing/product.fixture';
+import { ProductsApi, ProductValidationError } from '../../services/products-api';
 
 describe('ProductForm', () => {
   let params: Subject<ReturnType<typeof convertToParamMap>>;

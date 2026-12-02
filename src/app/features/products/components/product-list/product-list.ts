@@ -9,8 +9,9 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import { displayDate, Product } from '../../product';
-import { ProductsApi } from '../../products-api';
+import { Product } from '../../models/product';
+import { displayDate } from '../../utils/product-dates';
+import { ProductsApi } from '../../services/products-api';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,

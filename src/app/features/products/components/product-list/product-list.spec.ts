@@ -3,8 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 import { ProductList } from './product-list';
-import { ProductsApi } from '../../products-api';
-import { sample } from '../../product.fixture';
+import { ProductsApi } from '../../services/products-api';
+import { sample } from '../../testing/product.fixture';
 
 describe('ProductList', () => {
   const products = Array.from({ length: 12 }, (_, i) => ({

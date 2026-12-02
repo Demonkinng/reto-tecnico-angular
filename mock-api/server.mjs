@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { revisionDate, today } from '../src/app/product.ts';
+import { revisionDate, today } from '../src/app/features/products/utils/product-dates.ts';
 
 const productsPath = '/bp/products';
 const seedFile = new URL('./products.seed.json', import.meta.url);

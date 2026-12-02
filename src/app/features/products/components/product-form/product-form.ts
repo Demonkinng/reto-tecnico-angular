@@ -9,8 +9,9 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, finalize, map, of, switchMap, timer } from 'rxjs';
-import { Product, revisionDate, today } from '../../product';
-import { ProductsApi, ProductValidationError } from '../../products-api';
+import { Product } from '../../models/product';
+import { revisionDate, today } from '../../utils/product-dates';
+import { ProductsApi, ProductValidationError } from '../../services/products-api';
 
 const empty: Product = {
   id: '',

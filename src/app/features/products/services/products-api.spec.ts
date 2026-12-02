@@ -3,9 +3,9 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { AUTHOR_ID, ProductsApi, PRODUCTS_URL, ProductValidationError } from './products-api';
-import { displayDate, revisionDate } from './product';
+import { displayDate, revisionDate } from '../utils/product-dates';
 
-import { sample } from './product.fixture';
+import { sample } from '../testing/product.fixture';
 
 describe('ProductsApi', () => {
   let api: ProductsApi;
