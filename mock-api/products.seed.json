@@ -11,7 +11,7 @@
     "id": "corriente",
     "name": "Cuenta corriente",
     "description": "Cuenta para gestionar pagos y transferencias frecuentes.",
-    "logo": "/favicon.ico",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpIBV6cc2c_augSXPUIoqA7oJSuZWdLQ7Fb5ZqoWB2Hg&s=10",
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   },
@@ -35,7 +35,7 @@
     "id": "vivienda",
     "name": "Crédito hipotecario",
     "description": "Financiamiento para comprar o remodelar tu vivienda.",
-    "logo": "/favicon.ico",
+    "logo": "https://static.vecteezy.com/system/resources/previews/011/953/751/non_2x/mortgage-template-hand-drawn-cartoon-flat-illustration-of-term-credit-debt-by-house-loan-or-money-investment-to-real-estate-property-design-vector.jpg",
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   },
@@ -43,7 +43,7 @@
     "id": "vehicular",
     "name": "Crédito vehicular",
     "description": "Financiamiento para adquirir un vehículo nuevo o usado.",
-    "logo": "/favicon.ico",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT04Ci2aMuIAwRCFWIpGZRca4iEf6wbxPYk1aAc-mdJWw&s",
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   },
@@ -51,7 +51,7 @@
     "id": "deposito",
     "name": "Depósito a plazo",
     "description": "Inversión con plazo y tasa definidos al contratar.",
-    "logo": "/favicon.ico",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ693d5wMkoApr0PTMpyoSBn0WeiKkDBQb9P2I0Fp4Syg&s=10",
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   },
@@ -59,7 +59,7 @@
     "id": "consumo",
     "name": "Crédito de consumo",
     "description": "Financiamiento para cubrir gastos y proyectos personales.",
-    "logo": "/favicon.ico",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiAiZ8-iN9pBvrzyol3vHIHm09iLaCefJo8duL6dLpLbDQI4FpehfKDwM&s=10",
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   }
