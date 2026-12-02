@@ -3,7 +3,7 @@
     "id": "ahorro",
     "name": "Cuenta de ahorros",
     "description": "Cuenta para administrar tus ahorros y gastos diarios.",
-    "logo": "/favicon.ico",
+    "logo": "https://www.pichincha.pe/sites/default/files/2025-02/CuentaAhorroEfectivoPantalla.png",
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   },
@@ -19,7 +19,7 @@
     "id": "credito",
     "name": "Tarjeta de crédito",
     "description": "Tarjeta para compras nacionales e internacionales.",
-    "logo": "/favicon.ico",
+    "logo": "https://www.visa.com.ec/dam/VCOM/regional/lac/SPA/Default/Pay%20With%20Visa/Tarjetas/visa-signature-400x225.jpg",
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   },
@@ -27,7 +27,7 @@
     "id": "debito",
     "name": "Tarjeta de débito",
     "description": "Tarjeta para compras y retiros con cargo a tu cuenta.",
-    "logo": "/favicon.ico",
+    "logo": "https://micuenta.pichincha.com/onb-mfa-login/8c20d69b26237c1a39ba.png",
     "date_release": "2035-01-01",
     "date_revision": "2036-01-01"
   },
