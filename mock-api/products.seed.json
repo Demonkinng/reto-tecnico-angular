@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ahorro",
+    "name": "Cuenta de ahorros",
+    "description": "Cuenta para administrar tus ahorros y gastos diarios.",
+    "logo": "/favicon.ico",
+    "date_release": "2035-01-01",
+    "date_revision": "2036-01-01"
+  },
+  {
+    "id": "corriente",
+    "name": "Cuenta corriente",
+    "description": "Cuenta para gestionar pagos y transferencias frecuentes.",
+    "logo": "/favicon.ico",
+    "date_release": "2035-01-01",
+    "date_revision": "2036-01-01"
+  },
+  {
+    "id": "credito",
+    "name": "Tarjeta de crédito",
+    "description": "Tarjeta para compras nacionales e internacionales.",
+    "logo": "/favicon.ico",
+    "date_release": "2035-01-01",
+    "date_revision": "2036-01-01"
+  },
+  {
+    "id": "debito",
+    "name": "Tarjeta de débito",
+    "description": "Tarjeta para compras y retiros con cargo a tu cuenta.",
+    "logo": "/favicon.ico",
+    "date_release": "2035-01-01",
+    "date_revision": "2036-01-01"
+  },
+  {
+    "id": "vivienda",
+    "name": "Crédito hipotecario",
+    "description": "Financiamiento para comprar o remodelar tu vivienda.",
+    "logo": "/favicon.ico",
+    "date_release": "2035-01-01",
+    "date_revision": "2036-01-01"
+  },
+  {
+    "id": "vehicular",
+    "name": "Crédito vehicular",
+    "description": "Financiamiento para adquirir un vehículo nuevo o usado.",
+    "logo": "/favicon.ico",
+    "date_release": "2035-01-01",
+    "date_revision": "2036-01-01"
+  },
+  {
+    "id": "deposito",
+    "name": "Depósito a plazo",
+    "description": "Inversión con plazo y tasa definidos al contratar.",
+    "logo": "/favicon.ico",
+    "date_release": "2035-01-01",
+    "date_revision": "2036-01-01"
+  },
+  {
+    "id": "consumo",
+    "name": "Crédito de consumo",
+    "description": "Financiamiento para cubrir gastos y proyectos personales.",
+    "logo": "/favicon.ico",
+    "date_release": "2035-01-01",
+    "date_revision": "2036-01-01"
+  }
+]

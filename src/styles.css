@@ -1,1 +1,86 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  color: #172445;
+  background: #f2f4f8;
+  --surface: #fff;
+  --border: #d8deea;
+  --yellow: #ffdf43;
+  --yellow-hover: #f3cf23;
+  --secondary: #edf1f7;
+  --secondary-hover: #e1e8f3;
+  --error: #a62335;
+  --focus: #315aac;
+  --radius-control: 6px;
+  --radius-panel: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+p {
+  margin: 0 0 1rem;
+}
+h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+h2 {
+  font-size: 1.25rem;
+}
+
+input,
+select,
+.button {
+  font: inherit;
+  color: inherit;
+}
+input,
+select {
+  border: 1px solid #8995ad;
+  border-radius: var(--radius-control);
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+}
+
+.button {
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.button.primary {
+  background: var(--yellow);
+}
+.button.primary:hover:not(:disabled) {
+  background: var(--yellow-hover);
+}
+.button.secondary {
+  background: var(--secondary);
+  border-color: var(--border);
+}
+.button.secondary:hover:not(:disabled) {
+  background: var(--secondary-hover);
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.error {
+  color: var(--error);
+}

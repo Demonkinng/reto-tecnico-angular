@@ -1,0 +1,55 @@
+<section class="form-shell" aria-labelledby="form-title">
+  <a routerLink="/" class="back">← Volver a productos</a>
+  <div class="form-panel">
+    <h1 id="form-title" class="form-title">
+      {{ id() ? 'Editar producto' : 'Formulario de registro' }}
+    </h1>
+    @if (loading()) {
+      <p class="form-message" role="status">Cargando producto…</p>
+    } @else if (loadError()) {
+      <p class="form-message error" role="alert">{{ loadError() }}</p>
+    } @else {
+      <form class="product-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <fieldset class="field-grid" [disabled]="saving()" aria-label="Datos del producto">
+          @for (field of fields; track field.key) {
+            <div class="field">
+              <label [for]="field.key">{{ field.label }}</label>
+              <input
+                [id]="field.key"
+                [type]="field.type"
+                [formControlName]="field.key"
+                [readOnly]="field.key === 'date_revision'"
+                [attr.min]="field.key === 'date_release' ? minDate() : null"
+                [attr.aria-invalid]="!!error(field.key)"
+                [attr.aria-describedby]="field.key + '-message'"
+                required
+              />
+              <div class="field-message" [id]="field.key + '-message'" aria-live="polite">
+                @if (error(field.key); as message) {
+                  <span class="error">{{ message }}</span>
+                } @else if (field.key === 'id' && form.controls.id.pending) {
+                  <span>Verificando ID…</span>
+                }
+              </div>
+            </div>
+          }
+        </fieldset>
+        @if (saveError()) {
+          <p class="error" role="alert">{{ saveError() }}</p>
+        }
+        <div class="actions">
+          <button type="button" class="button secondary" (click)="reset()" [disabled]="saving()">
+            Reiniciar
+          </button>
+          <button
+            type="submit"
+            class="button primary"
+            [disabled]="saving() || status() === 'PENDING'"
+          >
+            {{ saving() ? 'Guardando…' : id() ? 'Guardar cambios' : 'Agregar' }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>

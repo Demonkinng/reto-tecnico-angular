@@ -3,7 +3,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["vitest/globals"]
+    "esModuleInterop": true, "types": ["jest"]
   },
   "include": ["src/**/*.d.ts", "src/**/*.spec.ts"]
 }

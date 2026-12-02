@@ -1,0 +1,4 @@
+{
+  "/bp/products": { "target": "http://127.0.0.1:3001" },
+  "/bp/products/verification": { "target": "http://127.0.0.1:3001" }
+}
